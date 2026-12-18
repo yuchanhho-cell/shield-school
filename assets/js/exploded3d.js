@@ -94,7 +94,7 @@ export function mount(el, model) {
     // 依畫面長寬比決定距離，讓爆炸後的模型也盡量完整入鏡
     const v = THREE.MathUtils.degToRad(camera.fov);
     const h = 2 * Math.atan(Math.tan(v / 2) * camera.aspect);
-    const dist = (size / 2) / Math.tan(Math.min(v, h) / 2) * 0.85 * (model.zoom || 1);
+    const dist = (size / 2) / Math.tan(Math.min(v, h) / 2) * 0.85 * (model.zoom || 1) * (Number(el.dataset.zoom) || 1);
     controls.target.copy(center);
     camera.position.copy(center).addScaledVector(viewDir, dist);
     camera.near = size / 100; camera.far = size * 20; camera.updateProjectionMatrix();
