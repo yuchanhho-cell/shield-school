@@ -20,11 +20,18 @@ function fallback(el, model) {
 export function mount(el, model) {
   if (!webglOK()) return fallback(el, model);
 
+  const half = Math.ceil(model.parts.length / 2);
+  // 按鈕上只顯示簡短名稱（去掉括號內的英文或補充），完整名稱在說明欄
+  const short = n => n.replace(/\s*[（(][^）)]*[）)]\s*/g, '').trim() || n;
+  const chipRow = (list, offset, pos) => `<div class="x3d-chips ${pos}">${list.map((p, k) =>
+    `<button type="button" class="x3d-chip" data-i="${offset + k}" title="${p.name}"><span class="sw"></span>${offset + k + 1}. ${short(p.name)}</button>`).join('')}</div>`;
   el.innerHTML = `
     <div class="x3d-stage"><canvas></canvas>
       <div class="x3d-title">${model.title}</div>
       <div class="x3d-tag"></div>
-      <div class="x3d-hint">拖曳旋轉・滾輪/雙指縮放・右鍵平移・點部件看說明</div></div>
+      ${chipRow(model.parts.slice(0, half), 0, 'top')}
+      ${chipRow(model.parts.slice(half), half, 'bottom')}
+      <div class="x3d-hint">拖曳旋轉・滾輪/雙指縮放・右鍵平移・點下方按鈕或部件看說明</div></div>
     <div class="x3d-panel">
       <div class="x3d-ctrl">
         <label>爆炸程度 <input type="range" min="0" max="100" value="0"></label>
@@ -33,9 +40,8 @@ export function mount(el, model) {
         <button data-act="spin">自轉</button>
         <button data-act="reset">重設</button>
       </div>
-      <div class="x3d-info"><h4>點選任一部件</h4><p>在 3D 圖上點部件，或點下方清單，即可看到名稱、功能與操作重點。</p>
+      <div class="x3d-info"><h4>點選任一部件</h4><p>在 3D 圖上點部件，或點圖上方、下方的按鈕，即可看到名稱、功能與操作重點。</p>
         ${model.intro ? `<p class="tip">${model.intro}</p>` : ''}</div>
-      <ol class="x3d-list">${model.parts.map((p, i) => `<li data-i="${i}"><span class="sw"></span>${i + 1}. ${p.name}</li>`).join('')}</ol>
     </div>`;
 
   const stage = el.querySelector('.x3d-stage');
@@ -43,7 +49,7 @@ export function mount(el, model) {
   const tag = el.querySelector('.x3d-tag');
   const slider = el.querySelector('input[type=range]');
   const info = el.querySelector('.x3d-info');
-  const listItems = [...el.querySelectorAll('.x3d-list li')];
+  const listItems = [...el.querySelectorAll('.x3d-chip')].sort((a, b) => a.dataset.i - b.dataset.i);
 
   const mobile = matchMedia('(max-width: 820px)').matches;
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: !mobile, alpha: true });
@@ -136,11 +142,10 @@ export function mount(el, model) {
     }));
     listItems.forEach((li, j) => li.classList.toggle('on', j === i));
     if (i < 0) {
-      info.innerHTML = `<h4>點選任一部件</h4><p>在 3D 圖上點部件，或點下方清單，即可看到名稱、功能與操作重點。</p>${model.intro ? `<p class="tip">${model.intro}</p>` : ''}`;
+      info.innerHTML = `<h4>點選任一部件</h4><p>在 3D 圖上點部件，或點圖上方、下方的按鈕，即可看到名稱、功能與操作重點。</p>${model.intro ? `<p class="tip">${model.intro}</p>` : ''}`;
     } else {
       const d = parts[i].def;
       info.innerHTML = `<h4>${i + 1}. ${d.name}</h4><p>${d.desc}</p>${d.tip ? `<p class="tip">🔧 ${d.tip}</p>` : ''}`;
-      listItems[i].scrollIntoView({ block: 'nearest' });
     }
     wake();
   }

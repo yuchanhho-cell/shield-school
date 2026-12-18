@@ -19,3 +19,6 @@ python3 -m http.server 8000
 
 ## 免責聲明
 教材僅供教學參考；3D 模型為簡化示意。實際作業以原廠手冊、施工計畫與最新法規為準。
+
+## 字型
+全站使用 jf open 粉圓（Huninn，SIL Open Font License 1.1），字型檔放在 `assets/fonts/huninn/`，授權見同資料夾 `OFL.txt`。
