@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第8章 測量導向與姿態控制</title>
+<link rel="stylesheet" href="../assets/css/site.css"><link rel="icon" href="../assets/favicon.svg">
+<script type="importmap">{"imports":{"three":"../assets/vendor/three/three.module.js","three/addons/":"../assets/vendor/three/addons/"}}</script>
+</head><body data-chapter="8">
+<div class="wrap chapter-layout"><aside class="toc"></aside><article>
+<div class="kicker">CHAPTER 08</div>
+<h1>測量導向與姿態控制</h1>
+
+<div class="goals"><h3>🎯 學習目標</h3><ul>
+<li>了解導向系統如何得知潛盾機的位置與姿態。</li>
+<li>說明千斤頂分區、中折、仿形刀如何修正方向。</li>
+<li>掌握「小幅、提早修正」與防止蛇行的原則。</li>
+</ul></div>
+
+<h2>要知道哪些數據</h2>
+<ul>
+<li><b>水平偏差</b>與<b>垂直偏差</b>：機頭、機尾中心相對設計線形（DTA）的偏移。</li>
+<li><b>偏擺（Yaw）</b>：機身在水平面上的指向角。</li>
+<li><b>俯仰（Pitch）</b>：機身上下的傾角，常以坡度表示。</li>
+<li><b>滾轉（Roll）</b>：機身繞自身軸線的旋轉。刀盤扭矩的反作用會讓機身滾轉，可改變刀盤旋轉方向修正。</li>
+</ul>
+
+<h2>3D 爆炸圖：導向系統與千斤頂分區</h2>
+<p>爆炸後，四個顏色的千斤頂分區會往外分開，方便理解「哪一區加壓、機頭往哪轉」。</p>
+<div class="x3d" data-model="guidance"></div>
+
+<h2>導向系統的組成</h2>
+<ol>
+<li><b>自動追蹤全站儀</b>：裝在管片壁的托架上，以後視的已知點定向。</li>
+<li><b>電子標靶</b>：裝在潛盾機內，接收雷射並量測入射位置與角度；配合內建傾斜儀得到俯仰與滾轉。</li>
+<li><b>電腦與顯示</b>：即時算出機頭、機尾偏差與趨勢，顯示在操作室螢幕。</li>
+</ol>
+<p>全站儀會隨隧道推進而<b>移站</b>。移站與控制點傳遞會累積誤差，因此須定期以<b>人工導線測量、聯測</b>獨立複核，不可完全依賴自動系統。</p>
+
+<h2>如何修正方向</h2>
+<div class="table-wrap"><table>
+<tr><th>想讓機頭…</th><th>千斤頂油壓調整</th></tr>
+<tr><td>往上（仰）</td><td>提高<b>下區</b>油壓</td></tr>
+<tr><td>往下（俯）</td><td>提高<b>上區</b>油壓</td></tr>
+<tr><td>往左</td><td>提高<b>右區</b>油壓</td></tr>
+<tr><td>往右</td><td>提高<b>左區</b>油壓</td></tr>
+</table></div>
+<p>口訣：<strong>哪邊推得多，機頭就往另一邊轉。</strong>其他輔助手段：</p>
+<ul>
+<li><b>中折千斤頂</b>：讓前盾預先彎一個角度，曲線段特別有效。</li>
+<li><b>仿形刀</b>：在要轉向的一側超挖，減少阻力（會增加地盤損失，需加強背填）。</li>
+<li><b>排環（楔形環 K 片方位）</b>：讓管片環的方向跟上機器，保持盾尾間隙均勻。</li>
+</ul>
+
+<h2>防止蛇行</h2>
+<ul>
+<li><b>小幅、提早修正</b>：偏差剛出現就慢慢拉回，不要等偏很多才猛修。</li>
+<li><b>看趨勢不只看數值</b>：偏差雖小但持續變大，比大但正在收斂更需要處理。</li>
+<li><b>機頭、機尾都要看</b>：只盯機頭會讓機尾甩出去，造成盾尾間隙不均、管片受損。</li>
+<li><b>修正量有上限</b>：每環的轉角受管片、盾尾間隙與地層限制，依施工計畫的容許值執行。</li>
+</ul>
+<p class="note"><b>線形容許誤差</b>依契約規範而定，不同工程差異很大，請以該工程的規定為準。</p>
+
+<h2>本章重點</h2>
+<div class="summary"><ul>
+<li>全站儀＋電子標靶＋傾斜儀 → 算出偏差、偏擺、俯仰、滾轉。</li>
+<li>哪區油壓高，機頭往反方向轉；中折、仿形刀、排環輔助。</li>
+<li>小幅提早修正、看趨勢、機頭機尾一起看；定期人工複核。</li>
+</ul></div>
+
+<h2>本章測驗</h2>
+<div class="quiz"><script type="application/json">[
+{"q":"機頭偏低，想讓機頭往上抬，應提高哪一區千斤頂油壓？","options":["上區","下區","左區","右區"],"answer":1,"exp":"下區推得多，機頭往上轉。"},
+{"q":"機身繞自身軸線旋轉稱為？","options":["俯仰","偏擺","滾轉","蛇行"],"answer":2,"exp":"滾轉（Roll）常由刀盤扭矩反作用造成，可改變刀盤旋轉方向修正。"},
+{"q":"自動導向系統運作正常時，還需要人工測量嗎？","options":["不需要","需要，定期以人工導線與聯測複核","只在完工時","只在發進時"],"answer":1,"exp":"移站與控制點傳遞會累積誤差，必須定期獨立複核。"},
+{"q":"防止蛇行最重要的原則是？","options":["偏很多再一次大幅修正","小幅、提早修正，並觀察趨勢","只看機頭偏差","完全不修正"],"answer":1,"exp":"大幅修正容易過頭，造成左右來回蛇行；提早小幅修正最穩定。"},
+{"q":"下列何者「不是」修正方向的手段？","options":["千斤頂分區油壓","中折千斤頂","調整楔形環 K 片方位","增加盾尾油脂"],"answer":3,"exp":"盾尾油脂用於密封，與方向控制無關。"}
+]</script></div>
+</article></div>
+<script type="module" src="../assets/js/site.js"></script>
+</body></html>
